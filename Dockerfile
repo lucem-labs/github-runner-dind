@@ -7,7 +7,7 @@
 # through a reviewed pull request; see README.md "Updating".
 
 FROM aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb AS trivy
-FROM ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f AS gitleaks
+FROM ghcr.io/betterleaks/betterleaks:v1.10.1@sha256:f345c1ac502abc51ec334c3d815ad18a79fb1509555fc4496b2cb88e760681b3 AS betterleaks
 FROM ghcr.io/google/osv-scanner:v2.7.1@sha256:a70ffffc2bfd33482953e5d6b64c6fcdb30239717a07b0f0d3ab2859ce3e4cde AS osv-scanner
 FROM ghcr.io/zizmorcore/zizmor:1.31.1@sha256:42d409dbb851d4c5d35a058cf042b828bea1e3f2884378c526eb0974780e18d9 AS zizmor
 FROM ghcr.io/astral-sh/uv:0.13.6@sha256:af22a52f5eafef3d78e551599d405c02df61919d18028f0cea8eda93bc9986d0 AS uv
@@ -135,12 +135,12 @@ RUN useradd --create-home --uid 1001 --shell /bin/bash runner \
  && chown -R runner:runner /home/runner /ms-playwright
 
 COPY --from=trivy /usr/local/bin/trivy /usr/local/bin/trivy
-COPY --from=gitleaks /usr/bin/gitleaks /usr/local/bin/gitleaks
+COPY --from=betterleaks /usr/bin/betterleaks /usr/local/bin/betterleaks
 COPY --from=osv-scanner /osv-scanner /usr/local/bin/osv-scanner
 COPY --from=zizmor /usr/bin/zizmor /usr/local/bin/zizmor
 COPY --from=uv /uv /uvx /usr/local/bin/
-RUN trivy --version && gitleaks version && osv-scanner --version && zizmor --version && uv --version && uvx --version
-ENV CI_SCANNER_GITLEAKS=/usr/local/bin/gitleaks     CI_SCANNER_OSV_SCANNER=/usr/local/bin/osv-scanner     CI_SCANNER_TRIVY=/usr/local/bin/trivy     CI_SCANNER_UV=/usr/local/bin/uv     CI_SCANNER_ZIZMOR=/usr/local/bin/zizmor
+RUN trivy --version && betterleaks version && osv-scanner --version && zizmor --version && uv --version && uvx --version
+ENV CI_SCANNER_BETTERLEAKS=/usr/local/bin/betterleaks     CI_SCANNER_OSV_SCANNER=/usr/local/bin/osv-scanner     CI_SCANNER_TRIVY=/usr/local/bin/trivy     CI_SCANNER_UV=/usr/local/bin/uv     CI_SCANNER_ZIZMOR=/usr/local/bin/zizmor
 
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
 

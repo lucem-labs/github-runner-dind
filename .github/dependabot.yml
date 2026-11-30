@@ -10,6 +10,8 @@ updates:
       # is done deliberately in a reviewed PR.
       - dependency-name: ubuntu
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "*betterleaks*"
+        update-types: ["version-update:semver-major"]
   # The Docker-in-Docker sidecar image digest in compose.yaml.
   - package-ecosystem: docker-compose
     directory: /
