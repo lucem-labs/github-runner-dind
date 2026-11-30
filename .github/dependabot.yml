@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # Base image digest in the Dockerfile.
+  # Base image and scanner images in the Dockerfile.
   - package-ecosystem: docker
     directory: /
     schedule:

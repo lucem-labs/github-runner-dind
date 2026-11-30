@@ -2,7 +2,7 @@
 
 Ephemeral self-hosted GitHub Actions runners in our own Docker image, each paired with its own Docker-in-Docker (dind) daemon, kept as a warm pool by a supervisor that hands every runner a **single-use just-in-time (JIT) config**.
 
-- **Our own image.** It starts from `ubuntu:24.04`, pinned by digest. Every tool is pinned to an exact version and verified against its published checksum or signed package repository: the Actions runner, PowerShell 7, the .NET 10 and 11 SDKs side by side, Node.js and npm, the Docker CLI and Compose plugin, and Playwright Chromium. It holds no secrets and runs as an unprivileged user.
+- **Our own image.** It starts from `ubuntu:24.04`, pinned by digest. Every tool is pinned to an exact version and verified against its published checksum or signed package repository: the Actions runner, PowerShell 7, the .NET 10 and 11 SDKs side by side, Node.js and npm, the Docker CLI and Compose plugin, and Playwright Chromium. The security scanners gitleaks, OSV-Scanner, Trivy and zizmor, and uv, are copied from their publishers' images, each pinned by tag and digest; see [Scanners](#scanners). It holds no secrets and runs as an unprivileged user.
 - **No long-lived credential in a runner container.** The supervisor mints a JIT config per runner with GitHub's `generate-jitconfig` API. A container only ever gets the config for its own single-job runner.
 - **A brand-new container per job.** `docker run --rm` gives every job a fresh filesystem. The dind daemon is cleaned before each job.
 - **Isolated from the host's Docker.** Jobs get their own dind daemon, so they can't see or control the host's containers, and no host directories are mounted.
@@ -145,6 +145,19 @@ Docker-in-Docker limits come from `RUNNER_CPUS` and `RUNNER_MEMORY` (defaults `4
 - **Docker images** in each dind daemon (for example `postgres:17-alpine`), so they aren't pulled every time. Containers, networks and volumes in the daemon are removed before every job.
 - **Nothing else.** Every job runs in a new container.
 
+### Scanners
+The image carries the scanners a job would otherwise download, on `PATH` in `/usr/local/bin`. Each has an environment variable that holds the path of its binary, so a job can tell whether its runner has the scanner:
+
+| Tool | Variable |
+|---|---|
+| gitleaks | `CI_SCANNER_GITLEAKS` |
+| OSV-Scanner | `CI_SCANNER_OSV_SCANNER` |
+| Trivy | `CI_SCANNER_TRIVY` |
+| uv (with `uvx`) | `CI_SCANNER_UV` |
+| zizmor | `CI_SCANNER_ZIZMOR` |
+
+The versions are the image tags of the `FROM … AS <tool>` stages at the top of the `Dockerfile`.
+
 ### Tests that start containers
 A runner container shares its slot's dind network namespace. A job that runs `docker run --publish 127.0.0.1::5432 …` can therefore reach the container on `127.0.0.1:<port>`, as on a normal machine, and concurrent runners can't collide on ports.
 
@@ -167,7 +180,7 @@ A runner container shares its slot's dind network namespace. A job that runs `do
 
 ## Updating
 
-- **Base image, dind image and GitHub Actions:** Dependabot opens pull requests.
+- **Base image, scanner images, dind image and GitHub Actions:** Dependabot opens pull requests. A scanner upgrade reaches every repository at once when the runners move to the new image, so read its release notes for new rules before merging.
 - **Tools pinned by version** (`ARG …_VERSION` in the `Dockerfile`): the weekly `check-versions` workflow opens or updates a *Pinned tool updates available* issue. Bump the version **and its checksum**; each `ARG` has a comment saying where the checksum comes from. Keep `DOCKER_CLI_VERSION` in step with the dind image, and `PLAYWRIGHT_VERSION` in step with the consuming projects' `@playwright/test`.
 - **Vulnerabilities with no fixed upstream release** go in `.trivyignore.yaml`. Each entry is scoped to the exact file, has a statement explaining why it's acceptable for now, and has an expiry date (at most about 30 days ahead), after which the scan fails again. Delete an entry as soon as a fixed release can be pinned.
 - **The runner never auto-updates.** GitHub stops accepting runner versions some time after a new release, so keep `RUNNER_VERSION` current.
