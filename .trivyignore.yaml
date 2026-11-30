@@ -17,3 +17,18 @@ vulnerabilities:
     paths: ["home/runner/actions-runner/bin/Runner.Worker.deps.json"]
     statement: "ASP.NET Core multipart form parsing denial of service; runner 2.338.2 (latest release) bundles Microsoft.AspNetCore.WebUtilities 8.0.25, actions/runner#4849 moved it to 8.0.34 on main but no release has it yet; the worker serves no HTTP endpoint (its debugger bridge listens on loopback only)."
     expired_at: 2026-12-01
+
+  - id: CVE-2026-63209
+    paths: ["usr/local/bin/betterleaks"]
+    statement: "klauspost/compress 1.18.6 in Betterleaks 1.10.1 (latest v1 release), the fix is in 1.18.7, no release with it yet; Betterleaks only reads the repository a job has checked out and makes no network requests in a plain scan."
+    expired_at: 2026-12-28
+
+  - id: CVE-2026-56854
+    paths: ["usr/local/bin/betterleaks"]
+    statement: "golang.org/x/crypto 0.53.0 in Betterleaks 1.10.1 (latest v1 release), the fix is in 0.55.0, no release with it yet; Betterleaks only reads the repository a job has checked out and makes no network requests in a plain scan."
+    expired_at: 2026-12-28
+
+  - id: CVE-2026-56851
+    paths: ["usr/local/bin/betterleaks"]
+    statement: "golang.org/x/text 0.39.0 in Betterleaks 1.10.1 (latest v1 release), the fix is in 0.41.0, no release with it yet; Betterleaks only reads the repository a job has checked out and makes no network requests in a plain scan."
+    expired_at: 2026-12-28
