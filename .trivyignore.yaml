@@ -11,12 +11,7 @@ vulnerabilities:
   - id: CVE-2026-78661
     paths: ["usr/local/lib/docker/cli-plugins/docker-compose"]
     statement: "x/net/html denial of service via crafted HTML; Compose 5.8.1 (latest release) vendors golang.org/x/net 0.60.0, the fix is in 0.62.0, no Compose release with it yet; the plugin only talks to the local dind daemon."
-    expired_at: 2026-12-08
-
-  - id: CVE-2026-114149
-    paths: ["home/runner/actions-runner/bin/Runner.Worker.deps.json"]
-    statement: "ASP.NET Core multipart form parsing denial of service; runner 2.338.2 (latest release) bundles Microsoft.AspNetCore.WebUtilities 8.0.25, actions/runner#4849 moved it to 8.0.34 on main but no release has it yet; the worker serves no HTTP endpoint (its debugger bridge listens on loopback only)."
-    expired_at: 2026-12-01
+    expired_at: 2027-01-13
 
   - id: CVE-2026-63209
     paths: ["usr/local/bin/betterleaks"]
@@ -32,3 +27,123 @@ vulnerabilities:
     paths: ["usr/local/bin/betterleaks"]
     statement: "golang.org/x/text 0.39.0 in Betterleaks 1.10.1 (latest v1 release), the fix is in 0.41.0, no release with it yet; Betterleaks only reads the repository a job has checked out and makes no network requests in a plain scan."
     expired_at: 2026-12-28
+
+  - id: CVE-2026-116591
+    paths: ["usr/local/bin/betterleaks"]
+    statement: "klauspost/compress zstd denial of service via crafted input; Betterleaks 1.10.1 (latest v1 release) vendors 1.18.6, the fix is in 1.20.2, no release with it yet; Betterleaks only reads the repository a job has checked out and makes no network requests in a plain scan."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-128145
+    paths: ["usr/share/dotnet/sdk/10.0.405/DotnetTools/dotnet-user-jwts/10.0.16-servicing.26569.110/tools/net10.0/any/dotnet-user-jwts.deps.json"]
+    statement: ".NET denial of service; the dotnet-user-jwts tool in SDK 10.0.405 (latest 10.0 SDK) still references Microsoft.Bcl.Cryptography 10.0.2, no SDK with a fixed copy yet; CI jobs don't run user-jwts, a developer-machine tool."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140118
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140119
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140229
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140230
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140231
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140234
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140235
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140236
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140238
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140239
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140240
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140241
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140242
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140244
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140245
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140246
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140247
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140248
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140249
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140250
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140251
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
+
+  - id: CVE-2026-140252
+    paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
+    statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
+    expired_at: 2027-01-13
