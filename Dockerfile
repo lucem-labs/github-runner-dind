@@ -6,31 +6,31 @@
 # its published checksum or signed package repository. Bump versions in this file only,
 # through a reviewed pull request; see README.md "Updating".
 
-FROM aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb AS trivy
+FROM aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 AS trivy
 FROM ghcr.io/betterleaks/betterleaks:v1.10.1@sha256:f345c1ac502abc51ec334c3d815ad18a79fb1509555fc4496b2cb88e760681b3 AS betterleaks
 FROM ghcr.io/google/osv-scanner:v2.7.1@sha256:a70ffffc2bfd33482953e5d6b64c6fcdb30239717a07b0f0d3ab2859ce3e4cde AS osv-scanner
 FROM ghcr.io/zizmorcore/zizmor:1.33.1@sha256:ecd3ffe6158de1322e05a044ed43749bee12b1dccb7e1a7859bc6ac4b2a1c516 AS zizmor
-FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
+FROM ghcr.io/astral-sh/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027 AS uv
 
 # Base image pinned by digest (Dependabot keeps it current).
-FROM ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 
 # GitHub Actions runner: https://github.com/actions/runner/releases (SHA-256 from the release notes)
-ARG RUNNER_VERSION=2.338.2
-ARG RUNNER_SHA256=baebf204307bac6193480852732f0aba2ae97b6c5597c244f4d5558390147c40
+ARG RUNNER_VERSION=2.339.0
+ARG RUNNER_SHA256=f0838d46be1acab720e7d01fdb60ff7b3b5b6c763c3de9d045aadfcbbb4a1599
 # PowerShell: https://github.com/PowerShell/PowerShell/releases (SHA-256 from the release notes / hashes.sha256)
-ARG POWERSHELL_VERSION=7.7.0
-ARG POWERSHELL_SHA256=c89d9c682d2c403dfe726f3df948e359675235a5bd6fab535776de69729ca0cb
+ARG POWERSHELL_VERSION=7.7.1
+ARG POWERSHELL_SHA256=a65a8c81e51dbc4d4f492c737b0a0c635444107748bfb470b04819932dde79eb
 # Node.js: https://nodejs.org/dist/v<version>/SHASUMS256.txt
-ARG NODE_VERSION=24.22.3
-ARG NODE_SHA256=4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb
+ARG NODE_VERSION=24.24.0
+ARG NODE_SHA256=e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17
 # npm: upgraded from the version bundled with Node.js to pick up fixes in its dependencies.
-ARG NPM_VERSION=11.21.2
+ARG NPM_VERSION=11.21.3
 # .NET SDKs, side by side: https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/<channel>/releases.json (SHA-512)
-ARG DOTNET_SDK_10_VERSION=10.0.404
-ARG DOTNET_SDK_10_SHA512=577d0eb17fec33d029104c5c63a1ab0accc3e28776274abef2218dbac5af18d2109b5406d26b31d76f5c245215e3ba0926a94c20246c672c41847c9e1eb1dc50
-ARG DOTNET_SDK_11_VERSION=11.0.100
-ARG DOTNET_SDK_11_SHA512=1bec9cca2ec689b1e80245b84f2b53c9441d1aa6daccf2ceb27490768bffa95954fa585bd275def31069d874d543d9ba9e6591fe9ade2dbd9f34ec5c0fd0050c
+ARG DOTNET_SDK_10_VERSION=10.0.405
+ARG DOTNET_SDK_10_SHA512=04194d97c08e371b9a91fa0617ad23dc6b228d3f7c776201c01af1433d569f95f3f30c88c6617c3bbc70f54eb8b4c4333a8b02bdb3ec80fb684dce54e2a37da5
+ARG DOTNET_SDK_11_VERSION=11.0.101
+ARG DOTNET_SDK_11_SHA512=295c0ef8402bc44557afca3ec502aae5cff0fd3b0311e3aa617b15b04d5346bec039012c109fc27f116ab4db2b96f3af0846d72b38dfc5fd7d1aa2c0fc2d6c06
 # Docker CLI (client only) from Docker's signed apt repository; keep in step with the dind sidecar.
 ARG DOCKER_CLI_VERSION=29.10.1
 ARG DOCKER_REPO_SIGNING_FPR=9DC858229FC7DD38854AE2D88D81803C0EBFCD88
@@ -57,7 +57,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # Base packages.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
-      apt libapt-pkg6.0t64 ca-certificates curl git gnupg jq tar unzip xz-utils \
+      apt libapt-pkg6.0t64 libc6 libc-bin ca-certificates curl git gnupg jq tar unzip xz-utils \
       # IANA time zone data: .NET resolves zones such as Europe/London through it.
       tzdata \
       libicu74 libssl3t64 libstdc++6 zlib1g libgcc-s1 \
