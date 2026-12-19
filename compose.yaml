@@ -14,7 +14,7 @@ name: ${RUNNERS_PROJECT:-github-runners}
 
 x-dind: &dind
   # Pinned by digest (Dependabot keeps it current); keep in step with the image's Docker CLI.
-  image: docker:29.10.1-dind@sha256:788c403e819858c41171119a6fa32ac79431d3ea5b50596a9712a5a7db5a1679
+  image: docker:29.10.1-dind@sha256:637dfe00c0d4978768f4037864ecf8cb35f7a7ca6125f588fda21846f324141f
   # Required by Docker-in-Docker. See README.md "Isolation model" for what this does and doesn't protect.
   privileged: true
   restart: always
