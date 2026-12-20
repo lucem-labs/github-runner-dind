@@ -12,6 +12,11 @@ updates:
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "*betterleaks*"
         update-types: ["version-update:semver-major"]
+  # Semgrep and its Python dependencies, locked in tools/semgrep/uv.lock.
+  - package-ecosystem: uv
+    directory: /tools/semgrep
+    schedule:
+      interval: weekly
   # The Docker-in-Docker sidecar image digest in compose.yaml.
   - package-ecosystem: docker-compose
     directory: /

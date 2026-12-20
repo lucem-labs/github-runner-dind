@@ -33,6 +33,11 @@ vulnerabilities:
     statement: "klauspost/compress zstd denial of service via crafted input; Betterleaks 1.10.1 (latest v1 release) vendors 1.18.6, the fix is in 1.20.2, no release with it yet; Betterleaks only reads the repository a job has checked out and makes no network requests in a plain scan."
     expired_at: 2027-01-13
 
+  - id: CVE-2026-115563
+    paths: ["opt/semgrep/venv/lib/python3.12/site-packages/mcp-1.29.0.dist-info/METADATA"]
+    statement: "MCP Python SDK OAuth client could send credentials to another server; every Semgrep release up to 1.190.0 (latest) pins mcp==1.29.0, the fix is in 1.30.0, no Semgrep release with it yet; the CLI imports the SDK but only `semgrep mcp` uses it, as an MCP server, never as an OAuth client; CI runs `semgrep scan`."
+    expired_at: 2027-01-20
+
   - id: CVE-2026-128145
     paths: ["usr/share/dotnet/sdk/10.0.405/DotnetTools/dotnet-user-jwts/10.0.16-servicing.26569.110/tools/net10.0/any/dotnet-user-jwts.deps.json"]
     statement: ".NET denial of service; the dotnet-user-jwts tool in SDK 10.0.405 (latest 10.0 SDK) still references Microsoft.Bcl.Cryptography 10.0.2, no SDK with a fixed copy yet; CI jobs don't run user-jwts, a developer-machine tool."

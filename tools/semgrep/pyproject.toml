@@ -1,0 +1,10 @@
+# Semgrep for the image, installed from this lockfile (hash-checked) by the Dockerfile.
+# Dependabot (uv ecosystem) bumps the pin and the lockfile.
+[project]
+name = "runner-semgrep"
+version = "0"
+requires-python = "==3.12.*"
+dependencies = ["semgrep==1.182.0"]
+
+[tool.uv]
+package = false
