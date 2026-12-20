@@ -152,3 +152,33 @@ vulnerabilities:
     paths: ["opt/node/lib/node_modules/npm/node_modules/tar/package.json"]
     statement: "node-tar 7.5.22 bundled inside npm 11.21.3 (latest npm 11 release; npm 12.2.3 still depends on tar ^7.5.22), most fixes are only in tar 8, no npm release with it yet; npm unpacks registry packages with it during installs that verify registry signatures and lockfile integrity."
     expired_at: 2027-01-13
+
+  - id: CVE-2026-97044
+    paths: ["usr/local/bin/betterleaks", "usr/local/bin/osv-scanner", "usr/local/bin/trivy", "usr/local/lib/docker/cli-plugins/docker-compose"]
+    statement: "Go standard library and golang.org/x/net: net/http and x/net denial of service via unrestricted DNS label length; fixed in Go 1.27.5 (2026-12-08) and x/net 0.64.0. Betterleaks 1.10.1 (latest v1), OSV-Scanner 2.7.1 (2.8.0 is still on Go 1.27.3), Trivy 0.77.0 and Compose 5.8.1 (latest releases) are built with older Go, no release with the fix yet; the scanners read the checked-out repository and fetch only their vulnerability databases, and Compose only talks to the local dind daemon."
+    expired_at: 2027-01-20
+
+  - id: CVE-2026-97047
+    paths: ["usr/local/bin/betterleaks", "usr/local/bin/osv-scanner", "usr/local/bin/trivy", "usr/local/lib/docker/cli-plugins/docker-compose"]
+    statement: "Go standard library: net/http denial of service via a very large number of HTTP/2 trailers; fixed in Go 1.27.5 (2026-12-08). Betterleaks 1.10.1 (latest v1), OSV-Scanner 2.7.1 (2.8.0 is still on Go 1.27.3), Trivy 0.77.0 and Compose 5.8.1 (latest releases) are built with older Go, no release with the fix yet; the scanners read the checked-out repository and fetch only their vulnerability databases, and Compose only talks to the local dind daemon."
+    expired_at: 2027-01-20
+
+  - id: CVE-2026-97048
+    paths: ["usr/local/bin/betterleaks", "usr/local/bin/osv-scanner", "usr/local/bin/trivy", "usr/local/lib/docker/cli-plugins/docker-compose"]
+    statement: "Go standard library: mime denial of service via a crafted Content-Type or Content-Disposition header; fixed in Go 1.27.5 (2026-12-08). Betterleaks 1.10.1 (latest v1), OSV-Scanner 2.7.1 (2.8.0 is still on Go 1.27.3), Trivy 0.77.0 and Compose 5.8.1 (latest releases) are built with older Go, no release with the fix yet; the scanners read the checked-out repository and fetch only their vulnerability databases, and Compose only talks to the local dind daemon."
+    expired_at: 2027-01-20
+
+  - id: CVE-2026-97049
+    paths: ["usr/local/bin/betterleaks", "usr/local/bin/osv-scanner", "usr/local/bin/trivy", "usr/local/lib/docker/cli-plugins/docker-compose"]
+    statement: "Go standard library: mime denial of service via a crafted Content-Disposition header; fixed in Go 1.27.5 (2026-12-08). Betterleaks 1.10.1 (latest v1), OSV-Scanner 2.7.1 (2.8.0 is still on Go 1.27.3), Trivy 0.77.0 and Compose 5.8.1 (latest releases) are built with older Go, no release with the fix yet; the scanners read the checked-out repository and fetch only their vulnerability databases, and Compose only talks to the local dind daemon."
+    expired_at: 2027-01-20
+
+  - id: CVE-2026-97050
+    paths: ["usr/local/bin/betterleaks", "usr/local/bin/osv-scanner", "usr/local/bin/trivy", "usr/local/lib/docker/cli-plugins/docker-compose"]
+    statement: "Go standard library: incorrect error reporting with the ReportErrorsWithLegacySemantics option; fixed in Go 1.27.5 (2026-12-08). Betterleaks 1.10.1 (latest v1), OSV-Scanner 2.7.1 (2.8.0 is still on Go 1.27.3), Trivy 0.77.0 and Compose 5.8.1 (latest releases) are built with older Go, no release with the fix yet; the scanners read the checked-out repository and fetch only their vulnerability databases, and Compose only talks to the local dind daemon."
+    expired_at: 2027-01-20
+
+  - id: CVE-2026-97053
+    paths: ["usr/local/bin/betterleaks", "usr/local/bin/osv-scanner", "usr/local/bin/trivy", "usr/local/lib/docker/cli-plugins/docker-compose"]
+    statement: "Go standard library: net/http content exposure to an HTTPS proxy; fixed in Go 1.27.5 (2026-12-08). Betterleaks 1.10.1 (latest v1), OSV-Scanner 2.7.1 (2.8.0 is still on Go 1.27.3), Trivy 0.77.0 and Compose 5.8.1 (latest releases) are built with older Go, no release with the fix yet; the scanners read the checked-out repository and fetch only their vulnerability databases, and Compose only talks to the local dind daemon."
+    expired_at: 2027-01-20
