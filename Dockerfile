@@ -32,7 +32,7 @@ ARG DOTNET_SDK_10_SHA512=04194d97c08e371b9a91fa0617ad23dc6b228d3f7c776201c01af14
 ARG DOTNET_SDK_11_VERSION=11.0.101
 ARG DOTNET_SDK_11_SHA512=295c0ef8402bc44557afca3ec502aae5cff0fd3b0311e3aa617b15b04d5346bec039012c109fc27f116ab4db2b96f3af0846d72b38dfc5fd7d1aa2c0fc2d6c06
 # Docker CLI (client only) from Docker's signed apt repository; keep in step with the dind sidecar.
-ARG DOCKER_CLI_VERSION=29.10.1
+ARG DOCKER_CLI_VERSION=29.10.2
 ARG DOCKER_REPO_SIGNING_FPR=9DC858229FC7DD38854AE2D88D81803C0EBFCD88
 # Docker Compose plugin: https://github.com/docker/compose/releases (docker-compose-linux-x86_64.sha256)
 ARG COMPOSE_VERSION=5.8.1
@@ -57,7 +57,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # Base packages.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
-      apt libapt-pkg6.0t64 libc6 libc-bin ca-certificates curl git gnupg jq tar unzip xz-utils \
+      apt libapt-pkg6.0t64 libc6 libc-bin login passwd ca-certificates curl git gnupg jq tar unzip xz-utils \
       # IANA time zone data: .NET resolves zones such as Europe/London through it.
       tzdata \
       libicu74 libssl3t64 libstdc++6 zlib1g libgcc-s1 \
@@ -139,8 +139,21 @@ COPY --from=betterleaks /usr/bin/betterleaks /usr/local/bin/betterleaks
 COPY --from=osv-scanner /osv-scanner /usr/local/bin/osv-scanner
 COPY --from=zizmor /usr/bin/zizmor /usr/local/bin/zizmor
 COPY --from=uv /uv /uvx /usr/local/bin/
-RUN trivy --version && betterleaks version && osv-scanner --version && zizmor --version && uv --version && uvx --version
-ENV CI_SCANNER_BETTERLEAKS=/usr/local/bin/betterleaks     CI_SCANNER_OSV_SCANNER=/usr/local/bin/osv-scanner     CI_SCANNER_TRIVY=/usr/local/bin/trivy     CI_SCANNER_UV=/usr/local/bin/uv     CI_SCANNER_ZIZMOR=/usr/local/bin/zizmor
+# Semgrep has no standalone binary or glibc image, so it is installed from tools/semgrep/uv.lock
+# (every wheel hash-checked; Dependabot bumps the pin and the lockfile) into its own virtual
+# environment on Ubuntu's Python. Metrics and the version check are off by default.
+ENV SEMGREP_SEND_METRICS=off \
+    SEMGREP_ENABLE_VERSION_CHECK=0
+COPY tools/semgrep/pyproject.toml tools/semgrep/uv.lock /opt/semgrep/
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3 \
+ && rm -rf /var/lib/apt/lists/* \
+ && cd /opt/semgrep \
+ && UV_PYTHON_DOWNLOADS=never UV_PYTHON=/usr/bin/python3 UV_PROJECT_ENVIRONMENT=/opt/semgrep/venv \
+      uv sync --frozen --no-dev --no-cache --compile-bytecode \
+ && ln -s /opt/semgrep/venv/bin/semgrep /usr/local/bin/semgrep
+RUN trivy --version && betterleaks version && osv-scanner --version && zizmor --version && uv --version && uvx --version && semgrep --version
+ENV CI_SCANNER_BETTERLEAKS=/usr/local/bin/betterleaks     CI_SCANNER_OSV_SCANNER=/usr/local/bin/osv-scanner     CI_SCANNER_SEMGREP=/usr/local/bin/semgrep     CI_SCANNER_TRIVY=/usr/local/bin/trivy     CI_SCANNER_UV=/usr/local/bin/uv     CI_SCANNER_ZIZMOR=/usr/local/bin/zizmor
 
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
 
