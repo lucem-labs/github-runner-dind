@@ -39,7 +39,7 @@ ARG COMPOSE_VERSION=5.8.1
 ARG COMPOSE_SHA256=cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359
 # Playwright Chromium and its OS dependencies, baked in so e2e jobs don't download browsers.
 # Match the consumers' @playwright/test version: each release needs its own browser build.
-ARG PLAYWRIGHT_VERSION=1.63.0
+ARG PLAYWRIGHT_VERSION=1.66.1
 
 ENV DEBIAN_FRONTEND=noninteractive \
     DOTNET_ROOT=/usr/share/dotnet \
