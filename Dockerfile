@@ -139,8 +139,21 @@ COPY --from=betterleaks /usr/bin/betterleaks /usr/local/bin/betterleaks
 COPY --from=osv-scanner /osv-scanner /usr/local/bin/osv-scanner
 COPY --from=zizmor /usr/bin/zizmor /usr/local/bin/zizmor
 COPY --from=uv /uv /uvx /usr/local/bin/
-RUN trivy --version && betterleaks version && osv-scanner --version && zizmor --version && uv --version && uvx --version
-ENV CI_SCANNER_BETTERLEAKS=/usr/local/bin/betterleaks     CI_SCANNER_OSV_SCANNER=/usr/local/bin/osv-scanner     CI_SCANNER_TRIVY=/usr/local/bin/trivy     CI_SCANNER_UV=/usr/local/bin/uv     CI_SCANNER_ZIZMOR=/usr/local/bin/zizmor
+# Semgrep has no standalone binary or glibc image, so it is installed from tools/semgrep/uv.lock
+# (every wheel hash-checked; Dependabot bumps the pin and the lockfile) into its own virtual
+# environment on Ubuntu's Python. Metrics and the version check are off by default.
+ENV SEMGREP_SEND_METRICS=off \
+    SEMGREP_ENABLE_VERSION_CHECK=0
+COPY tools/semgrep/pyproject.toml tools/semgrep/uv.lock /opt/semgrep/
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3 \
+ && rm -rf /var/lib/apt/lists/* \
+ && cd /opt/semgrep \
+ && UV_PYTHON_DOWNLOADS=never UV_PYTHON=/usr/bin/python3 UV_PROJECT_ENVIRONMENT=/opt/semgrep/venv \
+      uv sync --frozen --no-dev --no-cache --compile-bytecode \
+ && ln -s /opt/semgrep/venv/bin/semgrep /usr/local/bin/semgrep
+RUN trivy --version && betterleaks version && osv-scanner --version && zizmor --version && uv --version && uvx --version && semgrep --version
+ENV CI_SCANNER_BETTERLEAKS=/usr/local/bin/betterleaks     CI_SCANNER_OSV_SCANNER=/usr/local/bin/osv-scanner     CI_SCANNER_SEMGREP=/usr/local/bin/semgrep     CI_SCANNER_TRIVY=/usr/local/bin/trivy     CI_SCANNER_UV=/usr/local/bin/uv     CI_SCANNER_ZIZMOR=/usr/local/bin/zizmor
 
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
 
